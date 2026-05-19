@@ -1,0 +1,2 @@
+#!/bin/bash
+nohup /opt/jdk1.8.0_191/bin/java -Xms4G -Xmx4G -XX:MetaspaceSize=256M -XX:MaxMetaspaceSize=256M -XX:+UseG1GC -XX:+AlwaysPreTouch -XX:-ResizePLAB -XX:+ParallelRefProcEnabled -XX:+ExplicitGCInvokesConcurrent -XX:MaxGCPauseMillis=50 -XX:+UseStringDeduplication -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=10 -XX:InitiatingHeapOccupancyPercent=45 -Xbootclasspath/a:/opt/SpringCloud/marketing-rule-navigator/resources/$1 -jar /opt/SpringCloud/marketing-rule-navigator/ice-server.jar >> /dev/null 2>&1 &
